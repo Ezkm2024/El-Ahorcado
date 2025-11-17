@@ -48,14 +48,14 @@ function createKeyboard() {
 function handleGuess(letter) {
     if (gameOver) return;
     
-    const key = document.querySelector(`.key:not(:disabled)`);
-    if (!key) return;
+    // Verificar si la letra ya fue adivinada
+    if (guessedLetters.includes(letter)) return;
     
-    // Deshabilitar la tecla
+    // Encontrar la tecla correspondiente
     const keyElement = Array.from(document.querySelectorAll('.key'))
         .find(k => k.textContent === letter && !k.disabled);
     
-    if (!keyElement || guessedLetters.includes(letter)) return;
+    if (!keyElement) return;
     
     keyElement.disabled = true;
     guessedLetters.push(letter);

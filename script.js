@@ -1,28 +1,154 @@
-// Categorías de palabras para Analista de Sistemas
+// Categorías de palabras para Analista de Sistemas con pistas
 const wordCategories = {
     'bases-datos': {
         name: 'Bases de Datos',
-        words: ['ORACLE', 'MYSQL', 'POSTGRESQL', 'MONGODB', 'SQLSERVER', 'REDIS', 'CASSANDRA', 'ELASTICSEARCH', 'NORMALIZACION', 'INDICE', 'TRANSACCION', 'BACKUP', 'QUERY', 'SCHEMA', 'TRIGGER', 'STOREDPROCEDURE', 'VIEW', 'FOREIGNKEY', 'PRIMARYKEY', 'JOIN']
+        words: [
+            {word: 'ORACLE', hint: 'Sistema de gestión de bases de datos relacionales muy popular en empresas'},
+            {word: 'MYSQL', hint: 'Base de datos open source ampliamente usada en aplicaciones web'},
+            {word: 'POSTGRESQL', hint: 'Base de datos relacional de código abierto muy robusta'},
+            {word: 'MONGODB', hint: 'Base de datos NoSQL orientada a documentos'},
+            {word: 'SQLSERVER', hint: 'Sistema de gestión de bases de datos de Microsoft'},
+            {word: 'REDIS', hint: 'Base de datos en memoria usada como caché'},
+            {word: 'CASSANDRA', hint: 'Base de datos NoSQL distribuida de Apache'},
+            {word: 'ELASTICSEARCH', hint: 'Motor de búsqueda y análisis distribuido'},
+            {word: 'NORMALIZACION', hint: 'Proceso de organizar datos para reducir redundancia'},
+            {word: 'INDICE', hint: 'Estructura que mejora la velocidad de búsqueda en tablas'},
+            {word: 'TRANSACCION', hint: 'Operación atómica que se ejecuta completamente o no se ejecuta'},
+            {word: 'BACKUP', hint: 'Copia de seguridad de los datos'},
+            {word: 'QUERY', hint: 'Consulta para obtener datos de una base de datos'},
+            {word: 'SCHEMA', hint: 'Estructura lógica que define la organización de los datos'},
+            {word: 'TRIGGER', hint: 'Procedimiento que se ejecuta automáticamente ante un evento'},
+            {word: 'STOREDPROCEDURE', hint: 'Conjunto de instrucciones SQL almacenadas en la base de datos'},
+            {word: 'VIEW', hint: 'Vista virtual basada en el resultado de una consulta'},
+            {word: 'FOREIGNKEY', hint: 'Clave foránea que establece relación entre tablas'},
+            {word: 'PRIMARYKEY', hint: 'Clave primaria que identifica únicamente cada registro'},
+            {word: 'JOIN', hint: 'Operación que combina filas de dos o más tablas'}
+        ]
     },
     'redes': {
         name: 'Redes',
-        words: ['TCPIP', 'ROUTER', 'SWITCH', 'FIREWALL', 'DNS', 'DHCP', 'VPN', 'LAN', 'WAN', 'PROTOCOLO', 'SUBNET', 'GATEWAY', 'ETHERNET', 'WIFI', 'BLUETOOTH', 'NAT', 'OSPF', 'BGP', 'STP', 'VLAN']
+        words: [
+            {word: 'TCPIP', hint: 'Protocolo de comunicación estándar de Internet'},
+            {word: 'ROUTER', hint: 'Dispositivo que enruta paquetes entre redes'},
+            {word: 'SWITCH', hint: 'Dispositivo que conecta dispositivos en una red local'},
+            {word: 'FIREWALL', hint: 'Sistema de seguridad que controla el tráfico de red'},
+            {word: 'DNS', hint: 'Sistema que traduce nombres de dominio a direcciones IP'},
+            {word: 'DHCP', hint: 'Protocolo que asigna direcciones IP automáticamente'},
+            {word: 'VPN', hint: 'Red privada virtual para conexiones seguras'},
+            {word: 'LAN', hint: 'Red de área local que conecta dispositivos cercanos'},
+            {word: 'WAN', hint: 'Red de área amplia que conecta múltiples ubicaciones'},
+            {word: 'PROTOCOLO', hint: 'Conjunto de reglas para comunicación en red'},
+            {word: 'SUBNET', hint: 'División lógica de una red IP'},
+            {word: 'GATEWAY', hint: 'Punto de entrada que conecta diferentes redes'},
+            {word: 'ETHERNET', hint: 'Tecnología estándar para redes cableadas'},
+            {word: 'WIFI', hint: 'Tecnología inalámbrica para conexión a Internet'},
+            {word: 'BLUETOOTH', hint: 'Tecnología inalámbrica de corto alcance'},
+            {word: 'NAT', hint: 'Traducción de direcciones de red'},
+            {word: 'OSPF', hint: 'Protocolo de enrutamiento de estado de enlace'},
+            {word: 'BGP', hint: 'Protocolo de enrutamiento entre sistemas autónomos'},
+            {word: 'STP', hint: 'Protocolo que previene bucles en redes conmutadas'},
+            {word: 'VLAN', hint: 'Red local virtual que segmenta una red física'}
+        ]
     },
     'seguridad': {
         name: 'Seguridad',
-        words: ['AUTENTICACION', 'AUTORIZACION', 'ENCRIPTACION', 'HASH', 'SSL', 'TLS', 'PKI', 'IDS', 'IPS', 'PENETRATION', 'VULNERABILIDAD', 'PATCH', 'MALWARE', 'PHISHING', 'RANSOMWARE', 'FIREWALL', 'ANTIVIRUS', 'ENCRYPTION', 'DECRYPTION', 'TOKEN']
+        words: [
+            {word: 'AUTENTICACION', hint: 'Proceso de verificar la identidad de un usuario'},
+            {word: 'AUTORIZACION', hint: 'Proceso de determinar qué recursos puede acceder un usuario'},
+            {word: 'ENCRIPTACION', hint: 'Proceso de convertir información en código secreto'},
+            {word: 'HASH', hint: 'Función que convierte datos en una cadena de longitud fija'},
+            {word: 'SSL', hint: 'Protocolo de seguridad para conexiones encriptadas'},
+            {word: 'TLS', hint: 'Protocolo de seguridad sucesor de SSL'},
+            {word: 'PKI', hint: 'Infraestructura de clave pública para gestión de certificados'},
+            {word: 'IDS', hint: 'Sistema de detección de intrusiones'},
+            {word: 'IPS', hint: 'Sistema de prevención de intrusiones'},
+            {word: 'PENETRATION', hint: 'Prueba de seguridad que simula ataques'},
+            {word: 'VULNERABILIDAD', hint: 'Debilidad en un sistema que puede ser explotada'},
+            {word: 'PATCH', hint: 'Actualización de software para corregir problemas'},
+            {word: 'MALWARE', hint: 'Software malicioso diseñado para dañar sistemas'},
+            {word: 'PHISHING', hint: 'Ataque que intenta obtener información confidencial'},
+            {word: 'RANSOMWARE', hint: 'Malware que encripta archivos y exige rescate'},
+            {word: 'FIREWALL', hint: 'Sistema que bloquea o permite tráfico de red'},
+            {word: 'ANTIVIRUS', hint: 'Software que detecta y elimina malware'},
+            {word: 'ENCRYPTION', hint: 'Proceso de codificar información para protegerla'},
+            {word: 'DECRYPTION', hint: 'Proceso de decodificar información encriptada'},
+            {word: 'TOKEN', hint: 'Credencial de seguridad temporal para autenticación'}
+        ]
     },
     'desarrollo': {
         name: 'Desarrollo',
-        words: ['JAVASCRIPT', 'PYTHON', 'JAVA', 'API', 'REST', 'SOAP', 'MICROSERVICIOS', 'DEVOPS', 'CI', 'CD', 'GIT', 'DOCKER', 'KUBERNETES', 'JENKINS', 'REACT', 'NODEJS', 'ANGULAR', 'VUE', 'TYPESCRIPT', 'JSON']
+        words: [
+            {word: 'JAVASCRIPT', hint: 'Lenguaje de programación para desarrollo web'},
+            {word: 'PYTHON', hint: 'Lenguaje de programación versátil y fácil de aprender'},
+            {word: 'JAVA', hint: 'Lenguaje de programación orientado a objetos multiplataforma'},
+            {word: 'API', hint: 'Interfaz que permite comunicación entre aplicaciones'},
+            {word: 'REST', hint: 'Estilo arquitectónico para servicios web'},
+            {word: 'SOAP', hint: 'Protocolo para intercambio de mensajes estructurados'},
+            {word: 'MICROSERVICIOS', hint: 'Arquitectura que divide aplicaciones en servicios pequeños'},
+            {word: 'DEVOPS', hint: 'Cultura que combina desarrollo y operaciones'},
+            {word: 'CI', hint: 'Integración continua para automatizar pruebas'},
+            {word: 'CD', hint: 'Despliegue continuo para automatizar releases'},
+            {word: 'GIT', hint: 'Sistema de control de versiones distribuido'},
+            {word: 'DOCKER', hint: 'Plataforma para contenedores de aplicaciones'},
+            {word: 'KUBERNETES', hint: 'Orquestador de contenedores de código abierto'},
+            {word: 'JENKINS', hint: 'Herramienta de automatización de CI/CD'},
+            {word: 'REACT', hint: 'Biblioteca de JavaScript para interfaces de usuario'},
+            {word: 'NODEJS', hint: 'Entorno de ejecución de JavaScript en el servidor'},
+            {word: 'ANGULAR', hint: 'Framework de JavaScript para aplicaciones web'},
+            {word: 'VUE', hint: 'Framework progresivo de JavaScript'},
+            {word: 'TYPESCRIPT', hint: 'Superset de JavaScript con tipado estático'},
+            {word: 'JSON', hint: 'Formato de intercambio de datos ligero'}
+        ]
     },
     'infraestructura': {
         name: 'Infraestructura',
-        words: ['SERVIDOR', 'CLOUD', 'AWS', 'AZURE', 'VIRTUALIZACION', 'CONTAINER', 'KUBERNETES', 'LOADBALANCER', 'MONITOREO', 'LOGS', 'BACKUP', 'DISASTER', 'VMWARE', 'HYPERV', 'STORAGE', 'NETWORK', 'DATACENTER', 'HOSTING', 'DOMAIN', 'CDN']
+        words: [
+            {word: 'SERVIDOR', hint: 'Computadora que proporciona servicios a otros dispositivos'},
+            {word: 'CLOUD', hint: 'Computación en la nube para recursos bajo demanda'},
+            {word: 'AWS', hint: 'Plataforma de servicios en la nube de Amazon'},
+            {word: 'AZURE', hint: 'Plataforma de servicios en la nube de Microsoft'},
+            {word: 'VIRTUALIZACION', hint: 'Tecnología que crea versiones virtuales de recursos'},
+            {word: 'CONTAINER', hint: 'Entorno aislado para ejecutar aplicaciones'},
+            {word: 'KUBERNETES', hint: 'Sistema de orquestación de contenedores'},
+            {word: 'LOADBALANCER', hint: 'Dispositivo que distribuye carga entre servidores'},
+            {word: 'MONITOREO', hint: 'Proceso de supervisar el rendimiento de sistemas'},
+            {word: 'LOGS', hint: 'Registros de eventos y actividades del sistema'},
+            {word: 'BACKUP', hint: 'Copia de seguridad de datos y sistemas'},
+            {word: 'DISASTER', hint: 'Plan de recuperación ante desastres'},
+            {word: 'VMWARE', hint: 'Plataforma de virtualización empresarial'},
+            {word: 'HYPERV', hint: 'Hipervisor de Microsoft para virtualización'},
+            {word: 'STORAGE', hint: 'Almacenamiento de datos en sistemas'},
+            {word: 'NETWORK', hint: 'Red de comunicación entre dispositivos'},
+            {word: 'DATACENTER', hint: 'Instalación que alberga sistemas informáticos'},
+            {word: 'HOSTING', hint: 'Servicio de alojamiento de sitios web'},
+            {word: 'DOMAIN', hint: 'Nombre único que identifica un sitio web'},
+            {word: 'CDN', hint: 'Red de distribución de contenido para mejorar velocidad'}
+        ]
     },
     'metodologias': {
         name: 'Metodologías',
-        words: ['AGILE', 'SCRUM', 'KANBAN', 'WATERFALL', 'DEVOPS', 'ITIL', 'COBIT', 'PMI', 'REQUERIMIENTOS', 'CASOSUSO', 'DIAGRAMA', 'UML', 'SPRINT', 'BACKLOG', 'STORY', 'EPIC', 'TASK', 'BUG', 'TESTING', 'DEPLOYMENT']
+        words: [
+            {word: 'AGILE', hint: 'Metodología de desarrollo iterativo y ágil'},
+            {word: 'SCRUM', hint: 'Framework ágil para gestión de proyectos'},
+            {word: 'KANBAN', hint: 'Método visual para gestión de trabajo'},
+            {word: 'WATERFALL', hint: 'Metodología de desarrollo secuencial tradicional'},
+            {word: 'DEVOPS', hint: 'Cultura que integra desarrollo y operaciones'},
+            {word: 'ITIL', hint: 'Framework de mejores prácticas para gestión de TI'},
+            {word: 'COBIT', hint: 'Framework para gobernanza y gestión de TI'},
+            {word: 'PMI', hint: 'Instituto de gestión de proyectos'},
+            {word: 'REQUERIMIENTOS', hint: 'Necesidades y expectativas de un proyecto'},
+            {word: 'CASOSUSO', hint: 'Descripción de interacciones entre usuario y sistema'},
+            {word: 'DIAGRAMA', hint: 'Representación visual de procesos o sistemas'},
+            {word: 'UML', hint: 'Lenguaje de modelado unificado para diseño'},
+            {word: 'SPRINT', hint: 'Iteración de tiempo fijo en metodologías ágiles'},
+            {word: 'BACKLOG', hint: 'Lista priorizada de trabajo pendiente'},
+            {word: 'STORY', hint: 'Descripción de funcionalidad desde perspectiva del usuario'},
+            {word: 'EPIC', hint: 'Historia de usuario grande que se divide en historias'},
+            {word: 'TASK', hint: 'Tarea específica dentro de un proyecto'},
+            {word: 'BUG', hint: 'Error o defecto en el software'},
+            {word: 'TESTING', hint: 'Proceso de verificar que el software funciona correctamente'},
+            {word: 'DEPLOYMENT', hint: 'Proceso de poner software en producción'}
+        ]
     }
 };
 
@@ -35,6 +161,8 @@ const difficultyConfig = {
 
 // Estado del juego
 let currentWord = '';
+let currentWordData = null;
+let currentHint = '';
 let currentCategory = '';
 let guessedLetters = [];
 let failedAttempts = 0;
@@ -81,8 +209,8 @@ function initGame() {
     }
     
     // Filtrar por longitud según dificultad
-    availableWords = availableWords.filter(word => 
-        word.length >= config.minLength && word.length <= config.maxLength
+    availableWords = availableWords.filter(wordData => 
+        wordData.word.length >= config.minLength && wordData.word.length <= config.maxLength
     );
     
     if (availableWords.length === 0) {
@@ -96,12 +224,15 @@ function initGame() {
         }
     }
     
-    currentWord = availableWords[Math.floor(Math.random() * availableWords.length)];
+    // Seleccionar palabra aleatoria
+    currentWordData = availableWords[Math.floor(Math.random() * availableWords.length)];
+    currentWord = currentWordData.word;
+    currentHint = currentWordData.hint;
     
     // Si no se seleccionó categoría específica, detectarla
     if (selectedCategory === 'all') {
         for (const [key, cat] of Object.entries(wordCategories)) {
-            if (cat.words.includes(currentWord)) {
+            if (cat.words.some(w => w.word === currentWord)) {
                 currentCategory = cat.name;
                 break;
             }
@@ -114,6 +245,11 @@ function initGame() {
     gameOver = false;
     roundPoints = 0;
     hintUsed = false;
+    
+    // Ocultar pista
+    const hintDisplay = document.getElementById('hint-display');
+    hintDisplay.style.display = 'none';
+    hintDisplay.style.animation = '';
     
     // Actualizar UI
     updateWordDisplay();
@@ -180,18 +316,17 @@ function handleGuess(letter) {
 function useHint() {
     if (gameOver || hintUsed || roundPoints < 10) return;
     
-    const unguessedLetters = currentWord
-        .split('')
-        .filter(letter => !guessedLetters.includes(letter));
-    
-    if (unguessedLetters.length === 0) return;
-    
-    const randomLetter = unguessedLetters[Math.floor(Math.random() * unguessedLetters.length)];
     roundPoints = Math.max(0, roundPoints - 10);
     hintUsed = true;
     updateRoundPoints();
     updateHintButton();
-    handleGuess(randomLetter);
+    
+    // Mostrar la pista
+    const hintDisplay = document.getElementById('hint-display');
+    const hintText = document.getElementById('hint-text');
+    hintText.textContent = currentHint;
+    hintDisplay.style.display = 'block';
+    hintDisplay.style.animation = 'fadeIn 0.5s ease-in';
 }
 
 // Actualizar display de la palabra

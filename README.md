@@ -26,11 +26,15 @@ Un juego del ahorcado avanzado desarrollado con HTML, CSS y JavaScript, enfocado
 - **Modo Difícil**: Ganar en dificultad difícil (+100 pts)
 
 ### 🎨 Interfaz
+- **Dibujo del ahorcado**: El muñequito se dibuja progresivamente con cada error
 - Diseño moderno y responsive
 - Teclado virtual interactivo
 - Indicadores visuales de letras correctas/incorrectas
 - Panel de recompensas animado
 - Modo oscuro completo
+- **Animaciones de celebración**: Efecto confetti al ganar
+- **Más de 120 palabras** en 6 categorías diferentes
+- Botón para resetear estadísticas
 
 ## 🚀 Cómo jugar
 

@@ -2,27 +2,27 @@
 const wordCategories = {
     'bases-datos': {
         name: 'Bases de Datos',
-        words: ['ORACLE', 'MYSQL', 'POSTGRESQL', 'MONGODB', 'SQLSERVER', 'REDIS', 'CASSANDRA', 'ELASTICSEARCH', 'NORMALIZACION', 'INDICE', 'TRANSACCION', 'BACKUP']
+        words: ['ORACLE', 'MYSQL', 'POSTGRESQL', 'MONGODB', 'SQLSERVER', 'REDIS', 'CASSANDRA', 'ELASTICSEARCH', 'NORMALIZACION', 'INDICE', 'TRANSACCION', 'BACKUP', 'QUERY', 'SCHEMA', 'TRIGGER', 'STOREDPROCEDURE', 'VIEW', 'FOREIGNKEY', 'PRIMARYKEY', 'JOIN']
     },
     'redes': {
         name: 'Redes',
-        words: ['TCPIP', 'ROUTER', 'SWITCH', 'FIREWALL', 'DNS', 'DHCP', 'VPN', 'LAN', 'WAN', 'PROTOCOLO', 'SUBNET', 'GATEWAY']
+        words: ['TCPIP', 'ROUTER', 'SWITCH', 'FIREWALL', 'DNS', 'DHCP', 'VPN', 'LAN', 'WAN', 'PROTOCOLO', 'SUBNET', 'GATEWAY', 'ETHERNET', 'WIFI', 'BLUETOOTH', 'NAT', 'OSPF', 'BGP', 'STP', 'VLAN']
     },
     'seguridad': {
         name: 'Seguridad',
-        words: ['AUTENTICACION', 'AUTORIZACION', 'ENCRIPTACION', 'HASH', 'SSL', 'TLS', 'PKI', 'IDS', 'IPS', 'PENETRATION', 'VULNERABILIDAD', 'PATCH']
+        words: ['AUTENTICACION', 'AUTORIZACION', 'ENCRIPTACION', 'HASH', 'SSL', 'TLS', 'PKI', 'IDS', 'IPS', 'PENETRATION', 'VULNERABILIDAD', 'PATCH', 'MALWARE', 'PHISHING', 'RANSOMWARE', 'FIREWALL', 'ANTIVIRUS', 'ENCRYPTION', 'DECRYPTION', 'TOKEN']
     },
     'desarrollo': {
         name: 'Desarrollo',
-        words: ['JAVASCRIPT', 'PYTHON', 'JAVA', 'API', 'REST', 'SOAP', 'MICROSERVICIOS', 'DEVOPS', 'CI', 'CD', 'GIT', 'DOCKER']
+        words: ['JAVASCRIPT', 'PYTHON', 'JAVA', 'API', 'REST', 'SOAP', 'MICROSERVICIOS', 'DEVOPS', 'CI', 'CD', 'GIT', 'DOCKER', 'KUBERNETES', 'JENKINS', 'REACT', 'NODEJS', 'ANGULAR', 'VUE', 'TYPESCRIPT', 'JSON']
     },
     'infraestructura': {
         name: 'Infraestructura',
-        words: ['SERVIDOR', 'CLOUD', 'AWS', 'AZURE', 'VIRTUALIZACION', 'CONTAINER', 'KUBERNETES', 'LOADBALANCER', 'MONITOREO', 'LOGS', 'BACKUP', 'DISASTER']
+        words: ['SERVIDOR', 'CLOUD', 'AWS', 'AZURE', 'VIRTUALIZACION', 'CONTAINER', 'KUBERNETES', 'LOADBALANCER', 'MONITOREO', 'LOGS', 'BACKUP', 'DISASTER', 'VMWARE', 'HYPERV', 'STORAGE', 'NETWORK', 'DATACENTER', 'HOSTING', 'DOMAIN', 'CDN']
     },
     'metodologias': {
         name: 'Metodologías',
-        words: ['AGILE', 'SCRUM', 'KANBAN', 'WATERFALL', 'DEVOPS', 'ITIL', 'COBIT', 'PMI', 'REQUERIMIENTOS', 'CASOSUSO', 'DIAGRAMA', 'UML']
+        words: ['AGILE', 'SCRUM', 'KANBAN', 'WATERFALL', 'DEVOPS', 'ITIL', 'COBIT', 'PMI', 'REQUERIMIENTOS', 'CASOSUSO', 'DIAGRAMA', 'UML', 'SPRINT', 'BACKLOG', 'STORY', 'EPIC', 'TASK', 'BUG', 'TESTING', 'DEPLOYMENT']
     }
 };
 
@@ -125,6 +125,7 @@ function initGame() {
     updateRoundPoints();
     updateHintButton();
     clearRewards();
+    resetHangman();
 }
 
 // Crear teclado
@@ -168,6 +169,7 @@ function handleGuess(letter) {
         keyElement.classList.add('incorrect');
         failedAttempts++;
         updateAttempts();
+        drawHangman();
         checkLose();
     }
     
@@ -269,6 +271,47 @@ function checkWin() {
         showMessage(`¡Felicidades! ¡Ganaste! 🎉 +${Math.round(roundPoints)} puntos`, 'win');
         disableAllKeys();
         document.getElementById('hint-btn').disabled = true;
+        celebrateWin();
+    }
+}
+
+// Animación de celebración al ganar
+function celebrateWin() {
+    const wordDisplay = document.getElementById('word-display');
+    wordDisplay.style.animation = 'celebrate 0.6s ease-in-out';
+    
+    setTimeout(() => {
+        wordDisplay.style.animation = '';
+    }, 600);
+    
+    // Confetti effect simple
+    createConfetti();
+}
+
+// Efecto de confetti simple
+function createConfetti() {
+    const colors = ['#667eea', '#764ba2', '#27ae60', '#f39c12', '#e74c3c'];
+    const container = document.querySelector('.container');
+    
+    for (let i = 0; i < 30; i++) {
+        const confetti = document.createElement('div');
+        confetti.style.position = 'absolute';
+        confetti.style.width = '10px';
+        confetti.style.height = '10px';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.top = '-10px';
+        confetti.style.borderRadius = '50%';
+        confetti.style.pointerEvents = 'none';
+        confetti.style.zIndex = '1000';
+        confetti.style.animation = `confettiFall ${1 + Math.random() * 2}s linear forwards`;
+        
+        container.style.position = 'relative';
+        container.appendChild(confetti);
+        
+        setTimeout(() => {
+            confetti.remove();
+        }, 3000);
     }
 }
 
@@ -282,6 +325,48 @@ function checkLose() {
         disableAllKeys();
         revealWord();
         document.getElementById('hint-btn').disabled = true;
+        showHangmanFace();
+    }
+}
+
+// Dibujar el ahorcado progresivamente
+function drawHangman() {
+    // Orden de las partes del ahorcado
+    const parts = ['base', 'post', 'beam', 'rope', 'head', 'body', 'left-arm', 'right-arm', 'left-leg', 'right-leg'];
+    
+    // Calcular cuántas partes mostrar según los intentos fallidos
+    // Distribuir las 10 partes entre los maxAttempts
+    const totalParts = parts.length;
+    const partsPerAttempt = totalParts / maxAttempts;
+    const partsToShow = Math.min(Math.ceil(failedAttempts * partsPerAttempt), totalParts);
+    
+    // Mostrar las partes correspondientes
+    for (let i = 0; i < partsToShow && i < parts.length; i++) {
+        const part = document.getElementById(parts[i]);
+        if (part) {
+            part.style.opacity = '1';
+            part.style.transition = 'opacity 0.5s ease-in';
+        }
+    }
+}
+
+// Resetear el dibujo del ahorcado
+function resetHangman() {
+    const parts = ['base', 'post', 'beam', 'rope', 'head', 'body', 'left-arm', 'right-arm', 'left-leg', 'right-leg', 'face'];
+    parts.forEach(partId => {
+        const part = document.getElementById(partId);
+        if (part) {
+            part.style.opacity = '0';
+        }
+    });
+}
+
+// Mostrar cara triste cuando pierde
+function showHangmanFace() {
+    const face = document.getElementById('face');
+    if (face) {
+        face.style.opacity = '1';
+        face.style.transition = 'opacity 0.5s ease-in';
     }
 }
 
@@ -433,10 +518,24 @@ function loadTheme() {
     }
 }
 
+// Resetear estadísticas
+function resetStats() {
+    if (confirm('¿Estás seguro de que quieres resetear todas las estadísticas?')) {
+        totalPoints = 0;
+        gamesWon = 0;
+        currentStreak = 0;
+        localStorage.removeItem('hangmanStats');
+        updateStats();
+        showMessage('Estadísticas reseteadas', 'win');
+        setTimeout(() => clearMessage(), 2000);
+    }
+}
+
 // Event listeners
 document.getElementById('new-game-btn').addEventListener('click', initGame);
 document.getElementById('hint-btn').addEventListener('click', useHint);
 document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+document.getElementById('reset-stats-btn').addEventListener('click', resetStats);
 
 // Inicializar
 loadStats();

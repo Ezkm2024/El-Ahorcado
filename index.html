@@ -69,15 +69,50 @@
         
         <div class="status" id="status"></div>
 
-        <div class="word-display" id="word-display"></div>
+        <div class="game-area">
+            <div class="hangman-container">
+                <svg id="hangman-svg" width="250" height="300" viewBox="0 0 250 300">
+                    <!-- Base -->
+                    <line id="base" x1="50" y1="280" x2="200" y2="280" stroke="currentColor" stroke-width="4" opacity="0"/>
+                    <!-- Post vertical -->
+                    <line id="post" x1="50" y1="280" x2="50" y2="30" stroke="currentColor" stroke-width="4" opacity="0"/>
+                    <!-- Post horizontal -->
+                    <line id="beam" x1="50" y1="30" x2="150" y2="30" stroke="currentColor" stroke-width="4" opacity="0"/>
+                    <!-- Rope -->
+                    <line id="rope" x1="150" y1="30" x2="150" y2="70" stroke="currentColor" stroke-width="3" opacity="0"/>
+                    <!-- Head -->
+                    <circle id="head" cx="150" cy="90" r="20" stroke="currentColor" stroke-width="3" fill="none" opacity="0"/>
+                    <!-- Body -->
+                    <line id="body" x1="150" y1="110" x2="150" y2="200" stroke="currentColor" stroke-width="3" opacity="0"/>
+                    <!-- Left arm -->
+                    <line id="left-arm" x1="150" y1="140" x2="120" y2="170" stroke="currentColor" stroke-width="3" opacity="0"/>
+                    <!-- Right arm -->
+                    <line id="right-arm" x1="150" y1="140" x2="180" y2="170" stroke="currentColor" stroke-width="3" opacity="0"/>
+                    <!-- Left leg -->
+                    <line id="left-leg" x1="150" y1="200" x2="120" y2="250" stroke="currentColor" stroke-width="3" opacity="0"/>
+                    <!-- Right leg -->
+                    <line id="right-leg" x1="150" y1="200" x2="180" y2="250" stroke="currentColor" stroke-width="3" opacity="0"/>
+                    <!-- Face (when game over) -->
+                    <g id="face" opacity="0">
+                        <!-- Eyes -->
+                        <line x1="143" y1="85" x2="147" y2="89" stroke="currentColor" stroke-width="2"/>
+                        <line x1="153" y1="85" x2="157" y2="89" stroke="currentColor" stroke-width="2"/>
+                        <!-- Mouth (sad) -->
+                        <path d="M 143 95 Q 150 100 157 95" stroke="currentColor" stroke-width="2" fill="none"/>
+                    </g>
+                </svg>
+            </div>
+            <div class="word-display" id="word-display"></div>
+        </div>
 
         <div class="keyboard" id="keyboard"></div>
 
         <div class="rewards-panel" id="rewards-panel"></div>
 
         <div class="controls">
-            <button id="new-game-btn" class="btn btn-primary">Nuevo Juego</button>
+            <button id="new-game-btn" class="btn btn-primary">🔄 Nuevo Juego</button>
             <button id="hint-btn" class="btn btn-secondary" disabled>💡 Pista (-10 pts)</button>
+            <button id="reset-stats-btn" class="btn btn-danger" title="Resetear estadísticas">🗑️ Resetear Stats</button>
         </div>
 
         <div class="message" id="message"></div>

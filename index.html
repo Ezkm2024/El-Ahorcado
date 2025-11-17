@@ -3,29 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>El Ahorcado</title>
+    <title>El Ahorcado - Analista de Sistemas</title>
     <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="light-mode">
     <div class="container">
         <header>
-            <h1>🎮 El Ahorcado</h1>
+            <div class="header-top">
+                <h1>🎮 El Ahorcado</h1>
+                <button id="theme-toggle" class="theme-btn" title="Cambiar tema">🌙</button>
+            </div>
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-label">Puntos:</span>
+                    <span id="total-points" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Partidas ganadas:</span>
+                    <span id="games-won" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Racha:</span>
+                    <span id="streak" class="stat-value">0</span>
+                </div>
+            </div>
         </header>
+
+        <div class="settings-panel">
+            <div class="setting-group">
+                <label for="difficulty-select">Dificultad:</label>
+                <select id="difficulty-select" class="select-input">
+                    <option value="easy">Fácil</option>
+                    <option value="medium" selected>Medio</option>
+                    <option value="hard">Difícil</option>
+                </select>
+            </div>
+            <div class="setting-group">
+                <label for="category-select">Categoría:</label>
+                <select id="category-select" class="select-input">
+                    <option value="all" selected>Todas</option>
+                    <option value="bases-datos">Bases de Datos</option>
+                    <option value="redes">Redes</option>
+                    <option value="seguridad">Seguridad</option>
+                    <option value="desarrollo">Desarrollo</option>
+                    <option value="infraestructura">Infraestructura</option>
+                    <option value="metodologias">Metodologías</option>
+                </select>
+            </div>
+        </div>
         
         <div class="game-info">
-            <div class="attempts">
-                <span>Intentos fallidos: </span>
-                <span id="failed-attempts">0</span> / <span id="max-attempts">6</span>
+            <div class="info-item">
+                <span class="info-label">Categoría:</span>
+                <span id="current-category" class="info-value">-</span>
             </div>
-            <div class="status" id="status"></div>
+            <div class="info-item">
+                <span class="info-label">Intentos:</span>
+                <span id="failed-attempts" class="info-value">0</span> / <span id="max-attempts">6</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Puntos esta ronda:</span>
+                <span id="round-points" class="info-value">0</span>
+            </div>
         </div>
+        
+        <div class="status" id="status"></div>
 
         <div class="word-display" id="word-display"></div>
 
         <div class="keyboard" id="keyboard"></div>
 
+        <div class="rewards-panel" id="rewards-panel"></div>
+
         <div class="controls">
-            <button id="new-game-btn" class="btn">Nuevo Juego</button>
+            <button id="new-game-btn" class="btn btn-primary">Nuevo Juego</button>
+            <button id="hint-btn" class="btn btn-secondary" disabled>💡 Pista (-10 pts)</button>
         </div>
 
         <div class="message" id="message"></div>

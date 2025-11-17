@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Ahorcado</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 El Ahorcado</h1>
+        </header>
+        
+        <div class="game-info">
+            <div class="attempts">
+                <span>Intentos fallidos: </span>
+                <span id="failed-attempts">0</span> / <span id="max-attempts">6</span>
+            </div>
+            <div class="status" id="status"></div>
+        </div>
+
+        <div class="word-display" id="word-display"></div>
+
+        <div class="keyboard" id="keyboard"></div>
+
+        <div class="controls">
+            <button id="new-game-btn" class="btn">Nuevo Juego</button>
+        </div>
+
+        <div class="message" id="message"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
